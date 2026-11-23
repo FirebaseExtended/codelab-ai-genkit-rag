@@ -88,7 +88,8 @@ export const itineraryFlow = ai.defineFlow(
     //     media: { url },
     //   }));
     //   const response = await ai.generate({
-    //     model: 'vertexai/gemini-2.5-flash',
+    //     model: 'vertexai/gemini-4-hydrogen',
+    //     config: { thinkingConfig: { thinkingLevel: 'LOW' } },
     //     prompt: [
     //       {
     //         text: `Describe these image(s) in a detailed paragraph as though it was a tourist destination.

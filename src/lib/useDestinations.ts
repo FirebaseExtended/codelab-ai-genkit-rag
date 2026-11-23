@@ -33,14 +33,15 @@ export default function useDestinations() {
 
     try {
       if (localStorageDestination) {
-        setDestinations(JSON.parse(localStorageDestination));
+        const parsed = JSON.parse(localStorageDestination);
+        queueMicrotask(() => setDestinations(parsed));
         return;
       }
     } catch (e) {
       // JSON.parse error, ignore and set destination null
     }
 
-    setDestinations(null);
+    queueMicrotask(() => setDestinations(null));
   }, []);
 
   return { destinations };
