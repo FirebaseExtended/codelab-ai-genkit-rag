@@ -1,5 +1,8 @@
 ---
-model: vertexai/gemini-2.5-flash
+model: vertexai/gemini-4-hydrogen
+config:
+  thinkingConfig:
+    thinkingLevel: LOW
 input:
   schema:
     interests(array): string

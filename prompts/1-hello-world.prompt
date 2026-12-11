@@ -1,9 +1,12 @@
 ---
-model: vertexai/gemini-2.5-flash
+model: vertexai/gemini-4-hydrogen
+config:
+  thinkingConfig:
+    thinkingLevel: LOW
 input:
   schema:
     language: string
 ---
 
-A greating in {{language}}.
+A greeting in {{language}}.
 Nothing else.

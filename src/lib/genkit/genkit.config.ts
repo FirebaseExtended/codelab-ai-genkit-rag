@@ -16,7 +16,7 @@
 
 import { genkit } from 'genkit';
 import { enableFirebaseTelemetry } from '@genkit-ai/firebase';
-import { vertexAI } from '@genkit-ai/vertexai';
+import { vertexAI } from '@genkit-ai/google-genai';
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -31,9 +31,15 @@ enableFirebaseTelemetry({ projectId: getProjectId() });
 
 export const ai = genkit({
   plugins: [
+    // Connects to the Gemini platform API (the plugin retains the `vertexAI`
+    // name for backward compatibility).
     vertexAI({
       projectId: getProjectId(),
-      location: 'us-central1',
+      location: 'global',
     }),
   ],
 });
+
+// Pre-register Gemini 4 models so they appear in the Genkit Developer UI on startup.
+void ai.registry.lookupAction('/model/vertexai/gemini-4-hydrogen');
+void ai.registry.lookupAction('/model/vertexai/gemini-4-neon');

@@ -1,11 +1,18 @@
-# Build gen AI features powered by your data with Firebase Genkit
+# Build gen AI features powered by your data with Genkit
 
-This is the code for [Build gen AI features powered by your data with Firebase Genkit](https://firebase.google.com/codelabs/ai-genkit-rag) codelab.
+This is the code for the [Build gen AI features powered by your data with Genkit](https://firebase.google.com/codelabs/ai-genkit-rag) codelab.
 
 ## Getting Started
 
-First, update `src/lib/genkit/genkit.config.js` with your own Firebase project id and login using `gcloud auth application-default login`.
-See [Genkit documentation](https://firebase.google.com/docs/genkit/plugins/vertex-ai) for more information.
+First, update `src/lib/genkit/genkit.config.ts` with your own Firebase project ID and log in using `gcloud auth application-default login`.
+See the [Genkit documentation](https://genkit.dev/docs/integrations/vertex-ai/) for more information about using Genkit with the Gemini platform API.
+
+> **Building with an AI coding agent (like [Antigravity](https://antigravity.google/))?**
+> Install the Genkit JS Agent Skill first:
+>
+> ```bash
+> npx skills add genkit-ai/skills --skill developing-genkit-js
+> ```
 
 Then install the dependencies:
 
@@ -13,20 +20,20 @@ Then install the dependencies:
 npm install
 ```
 
-Then run Genkit UI standalone sandbox:
+Then run Genkit Developer UI standalone:
 
 ```bash
 npm run dev:genkit
 ```
 
-Alternatively, run Genkit UI alongside the Next.js development server:
+Alternatively, run Genkit Developer UI alongside the Next.js development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:4000](http://localhost:4000) with your browser to lauch Genkit UI.
+Open [http://localhost:4000](http://localhost:4000) in your browser to launch the Genkit Developer UI.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the Next.js app.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the Next.js app.
 
-You can start editing the app by modifying `genkit-functions/src/lib/itineraryFlow.ts`, `src/app/gemini/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the app by modifying `src/lib/genkit/placesRetriever.ts`, `src/lib/genkit/itineraryFlow.ts`, and `src/app/gemini/page.tsx`. The page auto-updates as you edit the files.
