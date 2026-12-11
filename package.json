@@ -2,40 +2,42 @@
   "name": "compass",
   "main": "src/index.ts",
   "engines": {
-    "node": "20"
+    "node": "22 || 24"
   },
   "private": true,
   "scripts": {
-    "start": "next start",
+    "start": "npm run dev",
     "build": "next build && cp -r ./prompts ./.next/prompts",
     "build:clean": "rm -rf ./next",
     "dev": "genkit start -- npx nodemon --ext prompt --watch prompts --exec next dev",
     "dev:next": "next dev",
     "dev:genkit": "genkit start -- npx nodemon --ext prompt --watch prompts --exec \"tsx --watch src/index.ts\"",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "genkit": "^0.9",
-    "@genkit-ai/firebase": "^0.9",
-    "@genkit-ai/vertexai": "^0.9",
+    "@genkit-ai/firebase": "^1.44.0",
+    "@genkit-ai/google-genai": "^1.44.0",
     "clsx": "^2.1.1",
-    "firebase-admin": "^12.2.0",
-    "next": "14.2.10",
-    "react": "^18",
-    "react-dom": "^18",
-    "sass": "^1.77.8",
-    "zod": "^3.23.8"
+    "firebase-admin": "^14.5.1",
+    "genkit": "^1.44.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "autoprefixer": "^10.0.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.3",
-    "postcss": "^8",
-    "prettier": "^3.3.3",
-    "tailwindcss": "^3.4.6",
-    "typescript": "^5.5.3"
+    "@types/node": "^22",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.6",
+    "genkit-cli": "^1.46.0",
+    "nodemon": "^3.1.14",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }

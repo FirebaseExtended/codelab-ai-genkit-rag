@@ -23,14 +23,15 @@ import HomeButton from '@/components/HomeButton';
 import destinationsJson from '@/data/destinations.json';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useFormattedDates } from '@/lib/hooks/useFormattedDates';
+import React from 'react';
 
 export default function LegacyResultsPage({
   searchParams,
 }: {
-  searchParams: { [key: string]: string };
+  searchParams: Promise<{ [key: string]: string }>;
 }) {
-  const { destination, checkIn, checkOut, guests } = searchParams;
-  const { toString: searchParamsToString } = useSearchParams();
+  const { destination, checkIn, checkOut, guests } = React.use(searchParams);
+  const searchParamsInstance = useSearchParams();
   const router = useRouter();
 
   const totalGuests = guests ? parseInt(guests as string, 10) : 1;
@@ -68,7 +69,7 @@ export default function LegacyResultsPage({
             tags={place.tags as unknown as Tag[]}
             onClick={() => {
               router.push(
-                `${LEGACY.ACTIVITIES}?${searchParamsToString}&place=${place.ref}`,
+                `${LEGACY.ACTIVITIES}?${searchParamsInstance}&place=${place.ref}`,
               );
             }}
           />

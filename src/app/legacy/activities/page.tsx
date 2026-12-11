@@ -26,6 +26,7 @@ import ActionableActivityCard from '@/components/ActionableActivityCard';
 import BackButton from '@/components/BackButton';
 
 import activitiesJson from '@/data/activities.json';
+import React from 'react';
 
 type Activity = {
   activity_id: number;
@@ -38,12 +39,12 @@ type Activity = {
 export default function LegacyActivitiesPage({
   searchParams,
 }: {
-  searchParams: { [key: string]: string };
+  searchParams: Promise<{ [key: string]: string }>;
 }) {
-  const { place } = searchParams;
+  const { place } = React.use(searchParams);
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
-  const { toString: searchParamsToString } = useSearchParams();
+  const searchParamsInstance = useSearchParams();
 
   const activities = activitiesJson.filter(
     (activity) => activity.destinationRef === place,
@@ -79,7 +80,7 @@ export default function LegacyActivitiesPage({
       .join('&');
 
     router.push(
-      `${LEGACY.BOOK}?${searchParamsToString}&${searchParamActivityIdString}`,
+      `${LEGACY.BOOK}?${searchParamsInstance}&${searchParamActivityIdString}`,
     );
   };
 

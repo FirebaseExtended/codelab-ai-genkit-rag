@@ -15,7 +15,7 @@
  */
 
 import { defineFirestoreRetriever } from '@genkit-ai/firebase';
-import { textEmbeddingGecko003 } from '@genkit-ai/vertexai';
+import { vertexAI } from '@genkit-ai/google-genai';
 
 import { getApp, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
@@ -25,13 +25,9 @@ import { ai, getProjectId } from './genkit.config';
 
 function getOrInitApp() {
   try {
-    return initializeApp({
-      projectId: getProjectId(),
-    });
-  } catch (error) {
-    console.error(error);
-  }
-  return getApp();
+    return getApp();
+  } catch (error) {}
+  return initializeApp({ projectId: getProjectId() });
 }
 
 const app = getOrInitApp();
@@ -56,11 +52,6 @@ export const getActivitiesForDestination = async (placeId: string) => {
   return resultData;
 };
 
-// export const placesRetriever = ai.defineRetriever(
-//   { name: 'placesRetriever' },
-//   async () => ({ documents: [{ content: [{ text: 'TODO' }] }] }),
-// );
-// TODO: 1. Replace the lines above with this:
 /**
  * Retriever for places based on the `knownFor` field using the Genkit retriever for Firestore.
  */
@@ -70,6 +61,8 @@ export const placesRetriever = defineFirestoreRetriever(ai, {
   collection: 'places',
   contentField: 'knownFor',
   vectorField: 'embedding',
-  embedder: textEmbeddingGecko003,
+  embedder: vertexAI.embedder('gemini-embedding-001', {
+    outputDimensionality: 768,
+  }),
   distanceMeasure: 'COSINE',
 });

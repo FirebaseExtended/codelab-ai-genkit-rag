@@ -17,17 +17,17 @@
 import {
   Place,
   Destination,
-  ItineraryFlowInput as ItineraryFlowInput,
-  ItineraryFlowOutput as ItineraryFlowOutput,
+  ItineraryFlowInput,
+  ItineraryFlowOutput,
 } from './types';
+
 import {
   getActivitiesForDestination,
   placesRetriever,
 } from './placesRetriever';
 import { ai } from './genkit.config';
 
-import { z } from 'zod';
-import { run } from 'genkit';
+import { z } from 'genkit';
 
 export const ItineraryGeneratorPromptInput = ai.defineSchema(
   'ItineraryGeneratorPromptInput',
@@ -60,7 +60,7 @@ const generateItinerary = async (request: string, place: Place) => {
     activities,
   });
 
-  const destination = response.data;
+  const destination = response.output;
   if (!destination) {
     return null;
   }
@@ -77,20 +77,30 @@ export const itineraryFlow = ai.defineFlow(
   },
 
   async (tripDetails) => {
-    // const imgDescription = '';
-    // TODO: 2. Replace the line above with this:
-    const imgDescription = await run('imgDescription', async () => {
+    const imgDescription = await ai.run('imgDescription', async () => {
       if (!tripDetails.imageUrls?.length) {
         return '';
       }
-      const imgDescription = await ai.prompt('imgDescription');
-      const result = await imgDescription({
-        input: { imageUrls: tripDetails.imageUrls },
+      console.log('Generating image description...');
+      const images = tripDetails.imageUrls.map((url) => ({
+        media: { url },
+      }));
+      const response = await ai.generate({
+        model: 'vertexai/gemini-4-hydrogen',
+        config: { thinkingConfig: { thinkingLevel: 'LOW' } },
+        prompt: [
+          {
+            text: `Describe these image(s) in a detailed paragraph as though it was a tourist destination.
+Do not give the name of the location, only give a description of what you see in the image and what you think a tourist would like it described as in a dream vacation.`,
+          },
+          ...images,
+        ],
       });
-      return result.text;
+      console.log('Image description generated:', response.text);
+      return response.text;
     });
 
-    const places = await run(
+    const places = await ai.run(
       'Retrieve matching places',
       { imgDescription, request: tripDetails.request },
       async () => {
@@ -124,7 +134,7 @@ export const itineraryFlow = ai.defineFlow(
 
     const itineraries = await Promise.all(
       places.map((place, i) =>
-        run(`Generate itinerary #${i + 1}`, () =>
+        ai.run(`Generate itinerary #${i + 1}`, () =>
           generateItinerary(tripDetails.request, place),
         ),
       ),

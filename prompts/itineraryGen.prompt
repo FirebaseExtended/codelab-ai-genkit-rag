@@ -1,7 +1,9 @@
 ---
-model: vertexai/gemini-1.5-flash
+model: vertexai/gemini-4-hydrogen
 config:
   temperature: 1.0
+  thinkingConfig:
+    thinkingLevel: MEDIUM
 input:
   schema:
     activities(array):
@@ -24,10 +26,12 @@ output:
     itinerary(array):
       date: string
       day: number
+      imageUrl: string
       planForDay(array): 
         activityDesc: string
         activityRef: string
         activityTitle: string
+        imageUrl: string
     itineraryName: string
     place: string
     startDate: string
